@@ -9,7 +9,7 @@ Hanzo AI takes the security of our open-source software, native binaries, and cl
 Report vulnerabilities privately through either channel:
 
 1. **GitHub Private Vulnerability Reporting**: Open the affected repository's **Security** tab and choose **Report a vulnerability**.
-2. **Direct email**: Send details to **[security@hanzo.ai](mailto:security@hanzo.ai)** (also published via RFC 9116 at [`https://hanzo.ai/.well-known/security.txt`](https://hanzo.ai/.well-known/security.txt)).
+2. **Direct email (PGP-encrypted)**: Send details to **[security@hanzo.ai](mailto:security@hanzo.ai)** using our official OpenPGP public key at [`https://hanzo.ai/.well-known/pgp-key.txt`](https://hanzo.ai/.well-known/pgp-key.txt) (Key ID `CD997C8ABC55F93B`, fingerprint `F6FC 5F62 44E9 2310 E219 2239 CD99 7C8A BC55 F93B`, also published via RFC 9116 at [`https://hanzo.ai/.well-known/security.txt`](https://hanzo.ai/.well-known/security.txt)).
 
 Please include:
 - The affected repository, release version, or service endpoint
