@@ -17,6 +17,9 @@
 <p align="center">
   <a href="https://hanzo.ai"><strong>hanzo.ai</strong></a> ·
   <a href="https://docs.hanzo.ai"><strong>Documentation</strong></a> ·
+  <a href="https://hanzo.ai/benchmarks"><strong>Benchmarks</strong></a> ·
+  <a href="https://papers.hanzo.ai"><strong>Papers</strong></a> ·
+  <a href="https://hanzo.blog"><strong>Blog</strong></a> ·
   <a href="https://hanzo.ai/security"><strong>Security</strong></a> ·
   <a href="https://docs.hanzo.ai/docs/self-hosting"><strong>Self-Hosting &amp; Air-Gapped</strong></a> ·
   <a href="https://docs.hanzo.ai/docs/contributing"><strong>Contributing</strong></a> ·
@@ -49,6 +52,22 @@ npx -y hanzo mcp               # start the MCP server over stdio
 | **Community** | [Join Hanzo Discord](https://discord.gg/XthHQQj) (`#docs` for docs feedback, `#hips` for proposals, `#general` for engineering) |
 | **Security & Trust** | [Security Architecture](https://hanzo.ai/security) · [Security Policy](https://github.com/hanzoai/.github/blob/main/SECURITY.md) · [`security.txt`](https://hanzo.ai/.well-known/security.txt) · SHA-256 verified installs (`hanzo doctor --verify`) |
 | **Specifications** | [Hanzo Improvement Proposals (HIPs)](https://hips.hanzo.ai) ([`hanzoai/hips`](https://github.com/hanzoai/hips)) |
+| **Research & Benchmarks** | [Live Benchmarks](https://hanzo.ai/benchmarks) · [Research Papers](https://papers.hanzo.ai) · [Hanzo Blog](https://hanzo.blog) |
+
+---
+
+## Models & Intelligence Lineup
+
+All first-party services expose a single canonical **`/v1/<svc>`** API namespace at `https://api.hanzo.ai` (`/v1/ai/*`, `/v1/decisions`, `/v1/base`, `/v1/iam/*`, `/v1/kms/*`, `/v1/tasks`, `/v1/functions`) alongside **19 canonical MCP tools** ([`hanzoai/mcp`](https://github.com/hanzoai/mcp)) — one tool per domain across files, shell, code intelligence, Git, HTTP, browser, desktop, UI, decisions, agents, memory, tracker, and cloud platform operations.
+
+| System | Status & Availability | Focus & Architecture |
+| :--- | :--- | :--- |
+| [**Zen 7**](https://hanzo.ai/zen7) | **Open Weight** ([Hugging Face](https://huggingface.co/zenlm)) | Flagship open-weight family co-developed by Hanzo AI & Zoo Labs Foundation — `Zen7-35B-A3B` looped MoE + ternary compression, plus Coder, Cyber, Mini, Nano, and Max ([Benchmarks](https://hanzo.ai/benchmarks#zen7) · [White Paper](https://papers.hanzo.ai/pdfs/zen7_whitepaper.pdf)) |
+| [**Zen 8**](https://hanzo.ai/zen8) | **Open Design Sessions** | Successor planned to build on the Zen 7 architecture — planned to be Hanzo & Zoo Labs Foundation's **first openly trained model** (3T+ total parameter class planned; final parameter count & architecture TBD in open design sessions at [`hanzo.ai/zen8`](https://hanzo.ai/zen8)) |
+| [**Enso 2**](https://hanzo.ai/enso) | **Proprietary** (`api.hanzo.ai`) | Adaptive routing & inference control plane powering `api.hanzo.ai` (**Enso 1** = original proprietary masked-diffusion LM lineage; **Enso 3** = research target toward unbounded recursive self-improvement — all Enso models proprietary & unreleased) |
+| [**Kai 2**](https://hanzo.ai/kai) | **Proprietary** (`/v1/decisions` & embedded runtime) | Unified typed decision engine with calibrated abstention and authoritative policy integration ([examples & recipes](https://github.com/hanzoai/kai)) |
+| [**Jin 2**](https://hanzo.ai/jin) | **Open Schemas & SDK** ([`hanzoai/jin`](https://github.com/hanzoai/jin)) | Predictive latent world models & bounded dynamics with open `hanzo.jin.*.v1` wire schemas and SDK (Jin 1 JEPA archived) |
+| [**MCP**](https://github.com/hanzoai/mcp) | **Open Source** (`npx -y hanzo mcp`) | **19 canonical tools** (one tool per domain: `fs`, `exec`, `code`, `git`, `fetch`, `workspace`, `browser`, `computer`, `ui`, `kai`, `think`, `plan`, `memory`, `tasks`, `tracker`, `coding`, `research`, `skills`, `hanzo`) over stdio and HTTP |
 
 ---
 
@@ -59,7 +78,7 @@ You do not need Kubernetes, PostgreSQL, or a hosted API key to test Hanzo locall
 | Component | Repository | Runtime | Default Local Ports | What Runs Offline Today |
 | :--- | :--- | :--- | :--- | :--- |
 | **Cloud Core** | [`hanzoai/cloud`](https://github.com/hanzoai/cloud) | Static Go binary (`CGO_ENABLED=0`) | `127.0.0.1:8080` (HTTP), `127.0.0.1:9090` (`/healthz`), `127.0.0.1:9653` (ZAP) | SQLCipher-encrypted SQLite document + KV store (`/v1/base`), queues (`/v1/tasks`), functions (`/v1/functions`), KMS (`/v1/kms`), MCP (`/mcp`), `/v1/openapi.json` |
-| **Model Engine** | [`hanzoai/engine`](https://github.com/hanzoai/engine) | Static Rust binary (`hanzoai` / `hanzo-engine`) | `127.0.0.1:1234` (HTTP + `/ui`) | Local open-weight LLM, vision, audio & embedding inference (`/v1/chat/completions`, `/v1/embeddings`, Anthropic `/v1/messages`) + built-in offline web UI at `/ui` |
+| **Model Engine** | [`hanzoai/engine`](https://github.com/hanzoai/engine) | Static Rust binary (`hanzoai` / `hanzo-engine`) | `127.0.0.1:1234` (HTTP + `/ui`) | Local open-weight LLM, vision, audio & embedding inference (`/v1/ai/*` canonical routes plus compatibility adapters) + built-in offline web UI at `/ui` |
 | **Identity (IAM)** | [`hanzoai/iam`](https://github.com/hanzoai/iam) | Go binary + embedded SQLite | `127.0.0.1:8000` (HTTP) | OIDC discovery, OAuth2 PKCE, JWKS (`/v1/iam/.well-known/jwks`), SCIM 2.0, and org JWTs for `/v1/kms` secrets |
 | **AI Router** | [`hanzoai/ai`](https://github.com/hanzoai/ai) | Go binary (`cmd/aid`) / Docker | `:8000` (configurable) | Multi-model routing, RAG, and metering across local `engine` nodes or upstream providers |
 | **App Workspace** | [`hanzoai/app`](https://github.com/hanzoai/app) | `@hanzo/app` + `@hanzo/gui` (`hanzo.app`) | `localhost:3000` (dev) | Multi-surface Chat, Dev, Design, and Terminal workspace pointed at local `hanzod` (`127.0.0.1:3690`) or your self-hosted stack |
@@ -192,7 +211,7 @@ Rust CLI        MCP Server      Client SDKs       Documentation
 * **Two Static Binaries, Zero Cluster Dependencies**: Run Cloud Core and Model Engine on a laptop or air-gapped server with local files as the only dependency ([Self-Hosting & Air-Gapped Guide](https://docs.hanzo.ai/docs/self-hosting)).
 * **Local Cloud Server ([`hanzoai/cloud`](https://github.com/hanzoai/cloud))**: `make dev` builds a pure-Go (`CGO_ENABLED=0`) binary, generates `.dev/master.key`, and serves `/v1/base`, `/v1/tasks`, `/v1/functions`, `/v1/kms`, and `/mcp` on `127.0.0.1:8080` (`/healthz` on `:9090`, ZAP on `:9653`) backed by SQLCipher-encrypted SQLite (`CLOUD_DEV_UNENCRYPTED=1` disables encryption if desired).
 * **Local BaaS ([`hanzoai/base`](https://github.com/hanzoai/base))**: Mounts in-process inside `cloud` at `/v1/base` (or runs standalone on port `8090`) using SQLite with immediate REST and realtime SSE change streams.
-* **Local Inference ([`hanzoai/engine`](https://github.com/hanzoai/engine))**: Serves quantized GGUF and SafeTensors models on CPU, Apple Silicon Metal, or CUDA over `/v1/chat/completions` (`127.0.0.1:1234`, plus offline web chat at `/ui`).
+* **Local Inference ([`hanzoai/engine`](https://github.com/hanzoai/engine))**: Serves quantized GGUF, MLX, NVFP4, and SafeTensors models (including Zen 7) on CPU, Apple Silicon Metal, or CUDA over `/v1/ai/*` (`127.0.0.1:1234`, plus offline web chat at `/ui`).
 * **Local Identity ([`hanzoai/iam`](https://github.com/hanzoai/iam))**: `IAM_DEV_HOST_RELATIVE=1 go run . serve --http http://127.0.0.1:8000 --init-data init_data.json` serves OIDC discovery, PKCE login, and JWKS over embedded SQLite.
 * **Full k3s Cluster Simulation (`hanzo up`)**: When testing Kubernetes manifests locally, `hanzo up` (from [`hanzoai/cli`](https://github.com/hanzoai/cli)) boots a local k3s microVM cluster; `hanzo dev` runs coding sessions with [`hanzoai/kata`](https://github.com/hanzoai/kata) microVM sandboxes over stdio MCP.
 
@@ -200,7 +219,7 @@ Rust CLI        MCP Server      Client SDKs       Documentation
 * **High-Availability Kubernetes**: Deployed across sovereign clusters (`hanzo-k8s`, AWS EKS, etc).
 * **Ingress & Identity Injection**: Requests pass through AWS Network Load Balancers (NLB), [`hanzoai/ingress`](https://github.com/hanzoai/ingress) (handling TLS termination and certificates), and stateless [`hanzoai/gateway`](https://github.com/hanzoai/gateway) (validating RSA-signed JWTs from `iam` and injecting trusted `X-User-Id` / `X-Org-Id` headers downstream).
 * **Unified Control Plane**: [`hanzoai/cloud`](https://github.com/hanzoai/cloud) mounts all core subsystems dynamically using the [`zip`](https://github.com/hanzoai/zip) framework without code divergence.
-* **Sovereign GPU Inference**: Model routing passes through [`hanzoai/ai`](https://github.com/hanzoai/ai) and [`hanzoai/kai`](https://github.com/hanzoai/kai), executing against resident [`hanzoai/engine`](https://github.com/hanzoai/engine) inference engine and [`hanzoai/ml`](https://github.com/hanzoai/ml) framework.
+* **Sovereign GPU Inference**: Adaptive model routing passes through **Enso 2** (`api.hanzo.ai`, [`hanzoai/ai`](https://github.com/hanzoai/ai)) and typed decisions through **Kai 2** (`/v1/decisions`), executing open-weight Zen 7 workloads on resident [`hanzoai/engine`](https://github.com/hanzoai/engine) and [`hanzoai/ml`](https://github.com/hanzoai/ml) runtimes.
 * **Continuous Delivery**: Reconciled continuously by Hanzo CD (`cd.hanzo.ai`, [`hanzoai/cd`](https://github.com/hanzoai/cd)) against declarative specs in [`hanzoai/deploy`](https://github.com/hanzoai/deploy).
 
 ### 3. Base Data Layer & Database-Agnostic ORM Composition
@@ -259,7 +278,7 @@ Rust CLI        MCP Server      Client SDKs       Documentation
 
 ### 11. AI Substrate & Decentralized AI Network (Phase 1 ➔ Phase 2)
 * **Core ML Framework ([`hanzoai/ml`](https://github.com/hanzoai/ml))**: Multi-backend Rust tensor computation and machine learning toolkit (`hanzo-ml`, CUDA, Metal, ROCm, Vulkan).
-* **LLM Inference Server ([`hanzoai/engine`](https://github.com/hanzoai/engine))**: High-performance multimodal inference server supporting GGUF, CUDA, Metal, and ISQ quantization over `/v1/chat/completions`.
+* **LLM Inference Server ([`hanzoai/engine`](https://github.com/hanzoai/engine))**: High-performance multimodal inference server supporting Zen 7, GGUF, MLX, NVFP4, CUDA, Metal, and ISQ quantization over the canonical `/v1/ai/*` namespace.
 * **Sovereign Node & P2P AI Mesh ([`hanzoai/node`](https://github.com/hanzoai/node))**: Blockchain node embedding the inference engine, shipped with the Hanzo desktop app to mine AI and connect local compute with cloud inference — paving the way for a global decentralized AI network for distributed training, inference, and a P2P compute marketplace.
 
 ### 12. Multi-Tenant Organizations, Unified IAM & Sandboxed Extensibility
@@ -340,7 +359,7 @@ The Hanzo ecosystem is organized across specialized, purpose-driven GitHub organ
 | **Language SDKs** | [`hanzo-py`](https://github.com/hanzo-py), `hanzo-js`, [`hanzo-go`](https://github.com/hanzo-go), [`hanzo-rs`](https://github.com/hanzo-rs), [`hanzo-cpp`](https://github.com/hanzo-cpp), [`hanzo-swift`](https://github.com/hanzo-swift), [`hanzo-dart`](https://github.com/hanzo-dart), [`hanzo-kt`](https://github.com/hanzo-kt), [`hanzo-kotlin`](https://github.com/hanzo-kotlin), [`hanzo-java`](https://github.com/hanzo-java), [`hanzo-cl`](https://github.com/hanzo-cl) | Native language SDK implementation repositories and package generators |
 | **Identity & Security** | [`hanzoiam`](https://github.com/hanzoiam), [`hanzoid`](https://github.com/hanzoid), [`hanzokms`](https://github.com/hanzokms), [`hanzompc`](https://github.com/hanzompc), [`hanzozt`](https://github.com/hanzozt) | Sovereign identity (`hanzo.id`), key custody (`kms.hanzo.ai`), MPC ceremonies, zero-trust overlay |
 | **Data & Storage** | [`hanzodb`](https://github.com/hanzodb), [`hanzosql`](https://github.com/hanzosql), [`hanzokv`](https://github.com/hanzokv), [`hanzos3`](https://github.com/hanzos3), [`hanzo-ds`](https://github.com/hanzo-ds), [`hanzodocdb`](https://github.com/hanzodocdb) | Relational SQL engines, in-memory KV, S-Chain object store, Columnar OLAP warehouse, document DBs |
-| **Models & Compute** | [`hanzo-ml`](https://github.com/hanzo-ml), [`hanzolm`](https://github.com/hanzolm), [`hanzo-lm`](https://github.com/hanzo-lm), [`hanzovm`](https://github.com/hanzovm) | Zen model family weights, Rust tensor libraries, inference acceleration, virtualization |
+| **Models & Compute** | [`zenlm`](https://github.com/zenlm), [`hanzo-ml`](https://github.com/hanzo-ml), [`hanzolm`](https://github.com/hanzolm), [`hanzo-lm`](https://github.com/hanzo-lm), [`hanzovm`](https://github.com/hanzovm) | Zen 7 open-weight flagship & Zen 8 open design sessions, Rust tensor libraries, inference acceleration, virtualization |
 | **Agents & Workflows**| `hanzo-studio`, [`hanzobot`](https://github.com/hanzobot), [`hanzoteam`](https://github.com/hanzoteam), [`hanzochat`](https://github.com/hanzochat), [`hanzoskills`](https://github.com/hanzoskills), [`hanzoskill`](https://github.com/hanzoskill) | AI Studio, bot gateways (WhatsApp/Telegram), team workspaces, atomic skill discovery |
 | **Client Applications**| [`hanzoapp`](https://github.com/hanzoapp), [`hanzo-app`](https://github.com/hanzo-app), [`hanzo-apps`](https://github.com/hanzo-apps) | Production web applications, user consoles, and client frontends |
 | **UI & Styling** | [`hanzoui`](https://github.com/hanzoui), [`hanzogui`](https://github.com/hanzogui) | Universal component library (`@hanzo/ui`) and optimizing style compiler (`@hanzo/gui`) |
@@ -400,8 +419,8 @@ The Hanzo ecosystem is organized across specialized, purpose-driven GitHub organ
 | [**ai**](https://github.com/hanzoai/ai) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1211](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1211-ai-the-model-api.md) | AI control plane, model catalogue (500+ LLMs), RAG orchestrator |
 | [**ml**](https://github.com/hanzoai/ml) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0109](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0109-hanzo-ml-cloud-toolkit.md) | Multi-backend Rust tensor & ML framework (`hanzo-ml`, CUDA, Metal, ROCm, Vulkan) |
 | [**engine**](https://github.com/hanzoai/engine) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1124](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1124-engine-runtime-lens.md) | Standalone multimodal inference server (text, vision, audio, embeddings) |
-| [**zen**](https://github.com/hanzoai/zen) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0096](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0096-ai-compute-contribution-rewards.md) | Zen open model family weights & optimized inference serving runtime |
-| [**skills**](https://hanzoskills.com) | [hanzoskills.com](https://hanzoskills.com) | [HIP-1322](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1322-skills-the-discovery-catalogue.md) | 350+ atomic, progressive skills for Claude Code, Antigravity, and Hanzo Dev |
+| [**zen**](https://github.com/hanzoai/zen) | [hanzo.ai/zen7](https://hanzo.ai/zen7) | [HIP-0096](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0096-ai-compute-contribution-rewards.md) | Zen 7 open-weight flagship (`Zen7-35B-A3B` looped MoE + ternary compression) & Zen 8 open design sessions ([`hanzo.ai/zen8`](https://hanzo.ai/zen8)) |
+| [**skills**](https://hanzoskills.com) | [hanzoskills.com](https://hanzoskills.com) | [HIP-1322](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1322-skills-the-discovery-catalogue.md) | 350+ atomic, progressive skills for Hanzo Dev and MCP-compatible coding agents |
 | [**catalog**](https://github.com/hanzoai/catalog) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1112](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1112-catalog.md) | Edge-cached public catalog serving models, pricing, and plan tiers |
 | [**agent**](https://github.com/hanzoai/agent) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1210](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1210-agents-define-run-keep.md) | Official Python Agent SDK (`pip install hanzo-agent`, imports as `agents`) |
 | [**agents**](https://github.com/hanzoai/agents) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1210](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1210-agents-define-run-keep.md) | Multi-agent orchestration engine over Model Context Protocol (MCP) |
@@ -409,7 +428,9 @@ The Hanzo ecosystem is organized across specialized, purpose-driven GitHub organ
 | [**persona**](https://github.com/hanzoai/persona) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0524](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0524-the-personal-agent.md) | Multi-language persona profile loader and validator (Rust, TS, Python) |
 | [**dev**](https://github.com/hanzoai/dev) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1330](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1330-dev-the-agent-loop.md) | Sovereign autonomous AI coding agent loop |
 | [**gen**](https://github.com/hanzoai/gen) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1212](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1212-exec-the-code-interpreter.md) | Terminal coding agent harness (`hanzo dev` / `gen`) with native MCP integration |
-| [**enso**](https://github.com/hanzoai/enso) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0510](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0510-enso-learned-router.md) | Learned multimodal router and CDP browser automation agent |
+| [**enso**](https://github.com/hanzoai/enso) | [hanzo.ai/enso](https://hanzo.ai/enso) | [HIP-0510](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0510-enso-learned-router.md) | Enso 2 proprietary adaptive routing & inference control plane (`api.hanzo.ai`); Enso 3 unbounded RSI research target (all Enso models proprietary & unreleased) |
+| [**kai**](https://github.com/hanzoai/kai) | [hanzo.ai/kai](https://hanzo.ai/kai) | [HIP-1211](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1211-ai-the-model-api.md) | Examples & recipes for Kai 2 proprietary unified typed decision engine (`/v1/decisions` & embedded native runtime) |
+| [**jin**](https://github.com/hanzoai/jin) | [hanzo.ai/jin](https://hanzo.ai/jin) | [HIP-0506](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) | Jin 2 predictive latent world models & bounded dynamics (`hanzo.jin.*.v1` open schemas & SDK; Jin 1 JEPA archived) |
 
 ### 6. Automation, Marketplace & Connectors
 | Repository | Documentation | Specification | Description |
@@ -417,7 +438,7 @@ The Hanzo ecosystem is organized across specialized, purpose-driven GitHub organ
 | **auto** | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1063](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1063-auto-flows-that-run-themselves.md) | Native Go workflow automation engine with embedded canvas (`auto.hanzo.ai`) |
 | [**flow**](https://github.com/hanzoai/flow) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1063](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1063-auto-flows-that-run-themselves.md) | Visual drag-and-drop AI workflow builder & agent node canvas |
 | [**market**](https://github.com/hanzoai/market) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-1137](https://github.com/hanzoai/hips/blob/main/HIPs/hip-1137-marketplace-listings.md) | Sovereign decentralized marketplace for agents, apps & MCP tools (`hanzo.market`) |
-| [**mcp**](https://github.com/hanzoai/mcp) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0300](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0300-unified-mcp.md) | Model Context Protocol servers for agent tooling (stdio and HTTP transports) |
+| [**mcp**](https://github.com/hanzoai/mcp) | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0300](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0300-unified-mcp.md) | Model Context Protocol server exposing 19 canonical tools (one tool per domain, stdio and HTTP transports) |
 | **tools** | [docs.hanzo.ai](https://docs.hanzo.ai) | [HIP-0300](https://github.com/hanzoai/hips/blob/main/HIPs/hip-0300-unified-mcp.md) | Unified agent tools registry (shell, search, file, browser) in Rust |
 
 ### 7. Sovereign Data Plane & Storage
@@ -553,7 +574,7 @@ Fork & Assemble Architecture                   Private Cloud Control Plane
 • Single-binary local dev (hanzoai/cloud)     • Bare-metal & GPU manager (apps/visor)
 • BaaS data plane (hanzoai/base + SQLite)      • In-cluster BuildKit engine (apps/platform)
 • Multi-tenant REST & ZAP streaming            • EIP-712 USDC crypto clearinghouse
-• Open MCP tools (AST, LSP, tgrep, vector)     • Kai decision engine & calibration models
+• 19 canonical MCP tools (fs, code, git, etc.) • Enso 2 adaptive routing & Kai 2 decision engine
 • Standard Docker & Helm deployments           • Hardware HSM & Quorum MPC consensus
 ```
 
